@@ -2,6 +2,7 @@ require('dotenv').config();
 const { Client, GatewayIntentBits } = require('discord.js');
 const cron = require('node-cron');
 const axios = require('axios');
+const http = require('http');
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages] });
 
@@ -65,6 +66,14 @@ client.once('ready', () => {
   });
 
   console.log(`⏰ Mensaje diario programado con cron: ${schedule}`);
+});
+
+const PORT = process.env.PORT || 3000;
+http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Bot activo');
+}).listen(PORT, () => {
+  console.log(`Servidor HTTP en puerto ${PORT}`);
 });
 
 client.login(process.env.DISCORD_TOKEN);
