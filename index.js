@@ -57,6 +57,10 @@ async function enviarMensajeDiario() {
   await channel.send({ content: '@everyone', embeds: [embed] });
 }
 
+client.on('error', (err) => {
+  console.error('❌ Error en el cliente:', err.message);
+});
+
 client.once('ready', () => {
   console.log(`✅ Bot conectado como ${client.user.tag}`);
 
@@ -76,4 +80,9 @@ http.createServer((req, res) => {
   console.log(`Servidor HTTP en puerto ${PORT}`);
 });
 
-client.login(process.env.DISCORD_TOKEN);
+console.log('🔍 Token presente:', process.env.DISCORD_TOKEN ? 'SÍ' : 'NO');
+console.log('🔍 Channel ID:', process.env.CHANNEL_ID || 'NO');
+
+client.login(process.env.DISCORD_TOKEN).catch((err) => {
+  console.error('❌ Error al hacer login:', err.message);
+});
